@@ -19,13 +19,13 @@ export default function MobileShell() {
   }, [location.pathname, location.search])
 
   return (
-    <div className="mx-auto min-h-[100dvh] w-full max-w-[430px] overflow-x-hidden bg-[#F4F7FB] shadow-shell sm:my-4 sm:min-h-[calc(100dvh-2rem)] sm:rounded-[2rem] sm:border sm:border-white/80">
+    <div className="mx-auto flex h-[100dvh] w-full max-w-[430px] flex-col overflow-hidden bg-[#F4F7FB] shadow-shell sm:my-4 sm:h-[calc(100dvh-2rem)] sm:rounded-[2rem] sm:border sm:border-white/80">
       <PortalToolbar />
       <AppHeader />
-      <div className="relative min-h-[calc(100dvh-9.5rem)]">
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
         <main><Outlet /></main>
-        <BottomNavigation />
       </div>
+      <BottomNavigation />
     </div>
   )
 }

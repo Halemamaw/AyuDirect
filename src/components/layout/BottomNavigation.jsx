@@ -15,7 +15,7 @@ export default function BottomNavigation() {
   ]
   const items = role === 'reviewer' ? adminItems : beneficiaryItems
   return (
-    <nav className="absolute inset-x-0 bottom-0 z-30 grid border-t border-slate-200 bg-white px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-4px_20px_rgba(15,23,42,0.06)]" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }} aria-label={`${role} navigation`}>
+    <nav className="z-30 grid shrink-0 border-t border-slate-200 bg-white px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-4px_20px_rgba(15,23,42,0.06)]" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }} aria-label={`${role} navigation`}>
       {items.map(({ to, label, icon: Icon }) => (
         <NavLink key={to} to={to} className={({ isActive }) => `flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl text-xs font-semibold ${isActive ? 'text-civic-600' : 'text-slate-500 hover:bg-slate-50'}`}>
           <Icon size={20} /> {label}
