@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowLeft, BadgeCheck, Check, FileCheck2, Fingerprint, LoaderCircle, MessageSquareWarning, ShieldCheck, WalletCards, XCircle } from 'lucide-react'
+import { ArrowLeft, BadgeCheck, Check, FileCheck2, Fingerprint, LoaderCircle, ShieldCheck, WalletCards, XCircle } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import StatusBadge from '../../components/ui/StatusBadge'
 import ConfirmDialog from '../../components/ui/ConfirmDialog'
@@ -9,13 +9,15 @@ import { prepareWalletCredit } from '../../services/walletMockService'
 import { useDemoStore } from '../../store/useDemoStore'
 import { formatCurrency, formatDateTime } from '../../utils/formatters'
 
+const approvalDefaultNote = '4Ps eligibility requirements confirmed.'
+
 function ReviewCheck({ icon: Icon, title, detail, simulated = false }) {
-  return <div className="flex gap-3 border-b border-slate-100 py-3 last:border-0"><span className="grid size-10 shrink-0 place-items-center rounded-xl bg-emerald-50 text-emerald-700"><Icon size={20} /></span><div><p className="flex flex-wrap items-center gap-2 text-sm font-bold">{title}{simulated && <span className="rounded bg-blue-50 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-civic-600">Prototype</span>}</p><p className="mt-1 text-xs leading-relaxed text-slate-500">{detail}</p></div></div>
+  return <div className="flex gap-3 border-b border-slate-100 py-3 last:border-0"><span className="grid size-10 shrink-0 place-items-center rounded-xl bg-emerald-50 text-emerald-700"><Icon size={20} /></span><div><p className="flex flex-wrap items-center gap-2 text-sm font-bold">{title}{simulated && <span className="rounded bg-blue-50 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-civic-600">API response</span>}</p><p className="mt-1 text-xs leading-relaxed text-slate-500">{detail}</p></div></div>
 }
 
 export default function AdminApplicationReview() {
   const { applicationId } = useParams()
-  const [note, setNote] = useState('Eligibility requirements confirmed.')
+  const [note, setNote] = useState(approvalDefaultNote)
   const [busy, setBusy] = useState(false)
   const [success, setSuccess] = useState(false)
   const [approveOpen, setApproveOpen] = useState(false)
@@ -24,7 +26,6 @@ export default function AdminApplicationReview() {
   const beneficiary = useDemoStore((state) => state.beneficiary)
   const startReview = useDemoStore((state) => state.startReview)
   const approveApplication = useDemoStore((state) => state.approveApplication)
-  const requestCorrection = useDemoStore((state) => state.requestCorrection)
   const rejectApplication = useDemoStore((state) => state.rejectApplication)
   const allAuditEvents = useDemoStore((state) => state.auditEvents)
   const auditEvents = useMemo(
@@ -51,16 +52,13 @@ export default function AdminApplicationReview() {
     setSuccess(approved || application.status === 'disbursed')
   }
 
-  function correct() {
-    if (!note.trim()) return window.alert('Add a reviewer note before requesting a correction.')
-    if (!window.confirm('Request a correction for this application? No wallet credit will be created.')) return
-    requestCorrection(applicationId, note.trim())
-  }
-
   function reject() {
-    if (!note.trim()) return window.alert('Add a reviewer note before rejecting the application.')
+    const rejectionNote = note.trim() === approvalDefaultNote
+      ? '4Ps eligibility requirements could not be confirmed.'
+      : note.trim()
+    if (!rejectionNote) return window.alert('Add a reviewer note before rejecting the application.')
     if (!window.confirm('Reject this application? No wallet credit will be created.')) return
-    rejectApplication(applicationId, note.trim())
+    rejectApplication(applicationId, rejectionNote)
   }
 
   const canDecide = ['submitted', 'under_review'].includes(application.status)
@@ -77,21 +75,22 @@ export default function AdminApplicationReview() {
 
       <h2 className="mb-2 mt-7 font-extrabold">Review checks</h2>
       <div className="card py-1">
-        <ReviewCheck icon={Check} title="Eligibility responses complete" detail="Bayani City residence and calamity impact were confirmed in the application." />
+        <ReviewCheck icon={Check} title="4Ps eligibility confirmed" detail="Active household membership and the current payout cycle were confirmed." />
         <ReviewCheck icon={FileCheck2} title="Document capture completed" detail="Completion flag only. The temporary document image was not persisted." />
-        <ReviewCheck icon={Fingerprint} title="Identity result: verified" detail="Prototype response from the eVerify integration adapter." simulated />
-        <ReviewCheck icon={ShieldCheck} title="Liveness result: verified" detail="Prototype response from the AyuDirect liveness adapter." simulated />
-        <ReviewCheck icon={BadgeCheck} title="Duplicate check: clear" detail={application.duplicateCheck.key} simulated />
+        <ReviewCheck icon={Fingerprint} title="eVerify: verified" detail="Simulated identity verification response." simulated />
+        <ReviewCheck icon={ShieldCheck} title="FaceLiveness: verified" detail="Simulated facial liveness response." simulated />
+        <ReviewCheck icon={BadgeCheck} title="COMPASS: duplicate check clear" detail={application.duplicateCheck.key} simulated />
+        <ReviewCheck icon={ShieldCheck} title="eGovChain: audit reference ready" detail="Simulated audit anchoring response." simulated />
       </div>
 
       <label className="mt-6 block text-sm font-bold" htmlFor="reviewer-note">Reviewer note</label>
       <textarea id="reviewer-note" value={note} onChange={(event) => setNote(event.target.value)} disabled={final} rows="3" className="mt-2 w-full resize-none rounded-xl border border-slate-300 bg-white p-3 text-sm outline-none focus:border-civic-600 disabled:bg-slate-100" />
 
-      {canDecide ? <><button type="button" disabled={busy} onClick={() => setApproveOpen(true)} className="btn-primary mt-4">{busy ? <><LoaderCircle className="animate-spin" size={18} /> Preparing decision…</> : <><WalletCards size={18} /> Approve & disburse ₱5,000</>}</button><details className="mt-3 rounded-xl border border-slate-200 bg-white"><summary className="min-h-11 cursor-pointer px-4 py-3 text-sm font-bold text-slate-700">Other decisions</summary><div className="grid gap-2 border-t border-slate-100 p-3"><button type="button" disabled={busy} onClick={correct} className="btn-secondary text-amber-800"><MessageSquareWarning size={18} /> Request correction</button><button type="button" disabled={busy} onClick={reject} className="btn-secondary text-red-700"><XCircle size={18} /> Reject application</button></div></details></> : <Link to="/admin/audit" className="btn-secondary mt-4">View audit trail</Link>}
+      {canDecide ? <><button type="button" disabled={busy} onClick={() => setApproveOpen(true)} className="btn-primary mt-4">{busy ? <><LoaderCircle className="animate-spin" size={18} /> Preparing decision…</> : <><WalletCards size={18} /> Approve & disburse ₱5,000</>}</button><button type="button" disabled={busy} onClick={reject} className="btn-secondary mt-3 text-red-700"><XCircle size={18} /> Reject application</button></> : <Link to="/admin/audit" className="btn-secondary mt-4">View audit trail</Link>}
       <p className="mt-3 text-center text-xs leading-relaxed text-slate-500">Confirmation is required. Repeated approval is idempotent and cannot create another credit.</p>
 
       <div className="mt-7"><h2 className="font-extrabold">Recorded events</h2><div className="mt-3 space-y-2">{auditEvents.map((event) => <div key={event.id} className="rounded-xl border border-slate-200 bg-white p-3"><p className="text-sm font-bold">{event.action.replaceAll('_', ' ')}</p><p className="mt-1 text-xs text-slate-500">{formatDateTime(event.createdAt)} · {event.actorName}</p></div>)}</div></div>
-      <ConfirmDialog open={approveOpen} title="Approve this application?" description="The decision will be recorded first, followed by exactly one prototype ₱5,000 wallet credit, notification, and audit event." confirmLabel="Approve & record disbursement" onConfirm={approve} onCancel={() => setApproveOpen(false)} />
+      <ConfirmDialog open={approveOpen} title="Approve this application?" description="The decision will be recorded first, followed by exactly one ₱5,000 wallet credit, notification, and audit event." confirmLabel="Approve & record disbursement" onConfirm={approve} onCancel={() => setApproveOpen(false)} />
     </section>
   )
 }

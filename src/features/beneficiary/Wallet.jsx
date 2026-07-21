@@ -12,7 +12,7 @@ export default function Wallet() {
       <p className="eyebrow">Wallet services</p>
       <h1 className="mt-1 text-2xl font-extrabold">eGov Wallet</h1>
       <div className="mt-5 overflow-hidden rounded-3xl bg-gradient-to-br from-civic-700 via-civic-600 to-blue-500 p-5 text-white shadow-lg shadow-blue-900/20">
-        <div className="flex items-center justify-between"><span className="grid size-11 place-items-center rounded-xl bg-white/15"><WalletCards size={24} /></span><span className="rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide">Prototype balance</span></div>
+        <div className="flex items-center justify-between"><span className="grid size-11 place-items-center rounded-xl bg-white/15"><WalletCards size={24} /></span><span className="rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide">Account balance</span></div>
         <p className="mt-9 text-sm text-blue-100">Available balance</p>
         <p className="mt-1 text-4xl font-extrabold tracking-tight">{formatCurrency(balance)}</p>
         <p className="mt-5 text-xs text-blue-100">Wallet {wallet.id}</p>
@@ -28,7 +28,7 @@ export default function Wallet() {
           <div className="text-right"><p className="font-extrabold text-emerald-700">+{formatCurrency(transaction.amount)}</p><p className="text-[10px] font-bold uppercase text-emerald-700">Completed</p></div><ArrowRight className="shrink-0 text-slate-400" size={17} />
         </Link>
       ))}</div>}
-      <p className="mt-5 text-center text-xs leading-relaxed text-slate-500">Prototype notice: wallet credits represent simulated transfers.</p>
+      <p className="mt-5 text-center text-xs leading-relaxed text-slate-500">Integration disclosure: wallet credits use simulated transfer responses.</p>
     </section>
   )
 }

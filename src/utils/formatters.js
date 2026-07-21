@@ -25,7 +25,7 @@ export function formatDate(value) {
 export function statusLabel(status) {
   return ({
     draft: 'Draft', submitted: 'Submitted', under_review: 'Under review',
-    needs_action: 'Needs action', rejected: 'Rejected', approved: 'Approved',
+    needs_action: 'Rejected', rejected: 'Rejected', approved: 'Approved',
     disbursed: 'Disbursed', duplicate_blocked: 'Duplicate blocked',
   })[status] || status
 }

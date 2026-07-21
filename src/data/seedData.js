@@ -1,5 +1,5 @@
-export const SCHEMA_VERSION = 2
-export const STORAGE_KEY = 'ayudirect-workspace-v2'
+export const SCHEMA_VERSION = 3
+export const STORAGE_KEY = 'ayudirect-workspace-v3'
 export const STARTING_BALANCE = 1250
 
 export const beneficiary = {
@@ -20,19 +20,19 @@ export const reviewer = {
 }
 
 export const program = {
-  id: 'program-calamity-cash-2026',
-  assistanceEventId: 'CALAMITY-2026-07-BAYANI',
-  title: 'Calamity Cash Assistance',
-  summary: 'Immediate financial assistance for eligible residents affected by the declared calamity.',
+  id: 'program-4ps-financial-2026',
+  assistanceEventId: '4PS-PAYOUT-2026-07-BAYANI',
+  title: '4Ps Financial Assistance',
+  summary: 'Immediate financial assistance for active 4Ps members, with each decision and disbursement recorded for transparency.',
   issuer: 'Bayani City Social Welfare Office',
   amount: 5000,
   currency: 'PHP',
   deadline: '2026-07-31T23:59:59+08:00',
   status: 'open',
   eligibility: [
-    'Resident of Bayani City affected by the declared calamity',
-    'At least 18 years old with an eGovPH profile',
-    'Only one claim for this assistance event',
+    'Active member of a registered 4Ps household',
+    'Verified beneficiary profile linked to eGovPH',
+    'Only one claim for this payout cycle',
   ],
   requirements: [
     'Confirmation of prefilled profile details',

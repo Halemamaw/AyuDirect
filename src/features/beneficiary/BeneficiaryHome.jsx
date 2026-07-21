@@ -1,6 +1,7 @@
 import { ArrowRight, BadgeCheck, BellRing, Landmark, MapPin } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import StatusBadge from '../../components/ui/StatusBadge'
+import IntegrationBadges from '../../components/ui/IntegrationBadges'
 import { useDemoStore, selectWalletBalance } from '../../store/useDemoStore'
 import { formatCurrency } from '../../utils/formatters'
 
@@ -21,12 +22,13 @@ export default function BeneficiaryHome() {
         <span className="grid size-11 shrink-0 place-items-center rounded-full bg-emerald-100 text-emerald-700"><BadgeCheck size={23} /></span>
         <div><p className="font-bold text-emerald-900">Identity profile ready</p><p className="text-xs leading-relaxed text-emerald-800">Profile details are ready for application processing</p></div>
       </div>
+      <IntegrationBadges />
 
       <div className="overflow-hidden rounded-3xl bg-gradient-to-br from-civic-700 via-civic-600 to-blue-500 p-5 text-white shadow-lg shadow-blue-900/15">
         <div className="mb-10 flex items-center justify-between"><span className="rounded-full bg-white/15 px-3 py-1 text-xs font-bold">Now open</span><span className="text-xs font-semibold">{formatCurrency(program.amount)}</span></div>
         <p className="text-xs font-bold uppercase tracking-[0.15em] text-blue-100">Assistance announcement</p>
         <h2 className="mt-1 text-2xl font-extrabold leading-tight">{program.title}</h2>
-        <p className="mt-2 text-sm leading-relaxed text-blue-50">Immediate help for eligible Bayani City residents affected by the declared calamity.</p>
+        <p className="mt-2 text-sm leading-relaxed text-blue-50">Immediate help for active 4Ps members, with decisions and disbursements recorded for transparency.</p>
         <Link to={`/beneficiary/programs/${program.id}`} className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 font-bold text-civic-700">View assistance <ArrowRight size={18} /></Link>
       </div>
 

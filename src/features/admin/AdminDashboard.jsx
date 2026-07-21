@@ -1,4 +1,4 @@
-import { ArrowRight, CheckCircle2, Clock3, Inbox, ShieldCheck, TriangleAlert } from 'lucide-react'
+import { ArrowRight, CheckCircle2, Clock3, Inbox, ShieldCheck, XCircle } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import StatusBadge from '../../components/ui/StatusBadge'
 import { useDemoStore } from '../../store/useDemoStore'
@@ -10,7 +10,7 @@ export default function AdminDashboard() {
   const programs = useDemoStore((state) => state.programs)
   const counts = {
     pending: applications.filter((item) => ['submitted', 'under_review'].includes(item.status)).length,
-    needsAction: applications.filter((item) => item.status === 'needs_action').length,
+    rejected: applications.filter((item) => ['rejected', 'needs_action'].includes(item.status)).length,
     approved: applications.filter((item) => item.status === 'approved').length,
     disbursed: applications.filter((item) => item.status === 'disbursed').length,
   }
@@ -26,7 +26,7 @@ export default function AdminDashboard() {
 
       <div className="mt-5 grid grid-cols-2 gap-3">
         <div className="card"><Clock3 className="text-amber-600" size={20} /><p className="mt-3 text-2xl font-extrabold">{counts.pending}</p><p className="text-xs font-semibold text-slate-500">Pending review</p></div>
-        <div className="card"><TriangleAlert className="text-orange-600" size={20} /><p className="mt-3 text-2xl font-extrabold">{counts.needsAction}</p><p className="text-xs font-semibold text-slate-500">Needs action</p></div>
+        <div className="card"><XCircle className="text-red-600" size={20} /><p className="mt-3 text-2xl font-extrabold">{counts.rejected}</p><p className="text-xs font-semibold text-slate-500">Rejected</p></div>
         <div className="card"><CheckCircle2 className="text-blue-600" size={20} /><p className="mt-3 text-2xl font-extrabold">{counts.approved}</p><p className="text-xs font-semibold text-slate-500">Approved</p></div>
         <div className="card"><CheckCircle2 className="text-emerald-600" size={20} /><p className="mt-3 text-2xl font-extrabold">{counts.disbursed}</p><p className="text-xs font-semibold text-slate-500">Disbursed</p></div>
       </div>

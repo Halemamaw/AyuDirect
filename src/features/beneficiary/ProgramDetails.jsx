@@ -1,6 +1,7 @@
 import { ArrowLeft, CalendarDays, CheckCircle2, CircleDollarSign, ShieldAlert } from 'lucide-react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import StatusBadge from '../../components/ui/StatusBadge'
+import IntegrationBadges from '../../components/ui/IntegrationBadges'
 import { useDemoStore } from '../../store/useDemoStore'
 import { formatCurrency, formatDate } from '../../utils/formatters'
 
@@ -34,14 +35,15 @@ export default function ProgramDetails() {
       <div className="mt-6 space-y-5">
         <div><h2 className="font-bold">Who may apply</h2><ul className="mt-3 space-y-2">{program.eligibility.map((item) => <li key={item} className="flex gap-2 text-sm leading-relaxed text-slate-600"><CheckCircle2 className="mt-0.5 shrink-0 text-emerald-600" size={17} />{item}</li>)}</ul></div>
         <div><h2 className="font-bold">What you’ll need</h2><ul className="mt-3 space-y-2">{program.requirements.map((item) => <li key={item} className="flex gap-2 text-sm leading-relaxed text-slate-600"><CheckCircle2 className="mt-0.5 shrink-0 text-civic-600" size={17} />{item}</li>)}</ul></div>
-        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4"><p className="flex items-center gap-2 font-bold text-amber-900"><ShieldAlert size={19} /> One claim per event</p><p className="mt-2 text-sm leading-relaxed text-amber-900">AyuDirect checks your beneficiary reference plus this calamity event. Other eligible programs remain unaffected.</p></div>
+        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4"><p className="flex items-center gap-2 font-bold text-amber-900"><ShieldAlert size={19} /> One claim per payout cycle</p><p className="mt-2 text-sm leading-relaxed text-amber-900">AyuDirect checks your beneficiary reference and 4Ps payout cycle to prevent duplicate claims. Other eligible programs remain unaffected.</p></div>
+        <div><h2 className="font-bold">Connected services</h2><IntegrationBadges className="mt-3" /></div>
       </div>
 
       {application && <div className="mt-5 flex items-center justify-between rounded-xl bg-slate-100 p-3"><span className="text-sm font-semibold">Existing application</span><StatusBadge status={application.status} /></div>}
       {completed ? (
         <div className="mt-4 space-y-3"><button type="button" onClick={apply} className="btn-primary">Attempt another claim</button><Link to={`/beneficiary/applications/${application.id}`} className="btn-secondary">View existing application</Link></div>
       ) : <button type="button" onClick={apply} className="btn-primary mt-6">{application ? 'Resume application' : 'Apply now'}</button>}
-      <p className="mt-3 text-center text-xs text-slate-500">Prototype notice: identity, eligibility, and integration results are simulated.</p>
+      <p className="mt-3 text-center text-xs text-slate-500">Integration disclosure: identity, eligibility, and connected-service responses are simulated.</p>
     </section>
   )
 }

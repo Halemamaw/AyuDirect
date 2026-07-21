@@ -15,9 +15,9 @@ export default function WalletTransaction() {
 
       <div className="card mt-6"><dl className="divide-y divide-slate-100 text-sm"><div className="flex gap-3 py-3 first:pt-0"><Landmark className="shrink-0 text-civic-600" size={19} /><div><dt className="text-xs text-slate-500">Approving office</dt><dd className="mt-0.5 font-bold">{transaction.issuer}</dd></div></div><div className="flex gap-3 py-3"><CalendarClock className="shrink-0 text-civic-600" size={19} /><div><dt className="text-xs text-slate-500">Completion time</dt><dd className="mt-0.5 font-bold">{formatDateTime(transaction.createdAt)}</dd></div></div><div className="flex gap-3 py-3"><ReceiptText className="shrink-0 text-civic-600" size={19} /><div className="min-w-0"><dt className="text-xs text-slate-500">Application reference</dt><dd className="mt-0.5 break-all font-bold">{application?.id}</dd></div></div><div className="flex gap-3 py-3 last:pb-0"><ShieldCheck className="shrink-0 text-civic-600" size={19} /><div className="min-w-0"><dt className="text-xs text-slate-500">Audit reference</dt><dd className="mt-0.5 break-all font-mono text-xs font-bold">{transaction.auditReference}</dd></div></div></dl></div>
 
-      <div className="mt-5 rounded-2xl border border-blue-200 bg-blue-50 p-4"><p className="flex items-center gap-2 font-bold text-blue-950"><ShieldCheck size={19} /> Audit receipt prepared</p><p className="mt-2 text-sm leading-relaxed text-blue-900">Prepared for future eGovChain anchoring. Blockchain anchoring is simulated in this prototype.</p></div>
+      <div className="mt-5 rounded-2xl border border-blue-200 bg-blue-50 p-4"><p className="flex items-center gap-2 font-bold text-blue-950"><ShieldCheck size={19} /> eGovChain audit receipt</p><p className="mt-2 text-sm leading-relaxed text-blue-900">A stable audit reference was prepared. Live blockchain anchoring is not active.</p></div>
       <Link to={`/beneficiary/applications/${application?.id}`} className="btn-secondary mt-5">View application timeline</Link>
-      <p className="mt-4 text-center text-xs leading-relaxed text-slate-500">Prototype notice: fund transfer and blockchain anchoring are simulated.</p>
+      <p className="mt-4 text-center text-xs leading-relaxed text-slate-500">Integration disclosure: fund transfer and blockchain anchoring use simulated responses.</p>
     </section>
   )
 }

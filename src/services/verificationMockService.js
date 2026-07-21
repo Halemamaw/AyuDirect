@@ -9,7 +9,7 @@ export async function verifyLiveness({ captureComplete }) {
   await delay(500)
   return {
     verified: Boolean(captureComplete),
-    provider: 'AyuDirect liveness adapter',
+    provider: 'FaceLiveness integration adapter',
     isSimulated: true,
   }
 }

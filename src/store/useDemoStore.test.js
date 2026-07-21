@@ -16,7 +16,7 @@ function submitReadyApplication() {
   store.getState().setVerificationResults(
     applicationId,
     { verified: true, provider: 'eVerify integration adapter' },
-    { verified: true, provider: 'AyuDirect liveness adapter' },
+    { verified: true, provider: 'FaceLiveness integration adapter' },
   )
   expect(store.getState().submitApplication(applicationId)).toBe(true)
   return applicationId

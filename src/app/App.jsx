@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { Building2, ShieldCheck, UserRound } from 'lucide-react'
 import MobileShell from '../components/layout/MobileShell'
+import IntegrationBadges from '../components/ui/IntegrationBadges'
 import { STORAGE_KEY } from '../data/seedData'
 import { useDemoStore } from '../store/useDemoStore'
 import BeneficiaryHome from '../features/beneficiary/BeneficiaryHome'
@@ -22,13 +23,14 @@ function PortalLanding() {
         <div className="mb-8 grid size-16 place-items-center rounded-2xl bg-civic-600 text-white shadow-lg"><ShieldCheck size={34} /></div>
         <p className="eyebrow">Direct public assistance</p>
         <h1 className="mt-2 text-4xl font-extrabold tracking-tight text-civic-700">AyuDirect</h1>
-        <p className="mt-3 text-xl font-semibold leading-snug text-slate-800">Fraud-resistant government aid, delivered with a clear trail.</p>
-        <p className="mt-5 leading-relaxed text-slate-600">Apply for calamity cash assistance, follow its review, and receive approved support through one secure service.</p>
+        <p className="mt-3 text-xl font-semibold leading-snug text-slate-800">Transparent government assistance, from application to disbursement.</p>
+        <p className="mt-5 leading-relaxed text-slate-600">Apply for 4Ps financial assistance, follow every review decision, and receive approved support through one accountable service.</p>
+        <IntegrationBadges className="mt-5" />
       </div>
       <div className="space-y-4">
         <Link to="/beneficiary/home" className="btn-primary"><UserRound size={19} /> Open beneficiary portal</Link>
         <Link to="/admin/dashboard" target="_blank" rel="noreferrer" className="btn-secondary"><Building2 size={19} /> Open reviewer portal</Link>
-        <p className="text-center text-xs leading-relaxed text-slate-500">Prototype environment. Identity checks, fund transfers, notifications, and audit anchoring are simulated.</p>
+        <p className="text-center text-xs leading-relaxed text-slate-500">Integration disclosure: external verification, wallet transfer, notification, and audit API responses are simulated.</p>
       </div>
     </main>
   )

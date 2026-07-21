@@ -14,7 +14,7 @@ Use an HTTPS URL when testing the physical-device camera. If camera access is un
 ## Portal workflow
 
 1. Open `/beneficiary/home` in the primary tab and `/admin/dashboard` in a second tab.
-2. Select **Reset workspace** in either portal, then open **Calamity Cash Assistance** from the beneficiary portal.
+2. Select **Reset workspace** in either portal, then open **4Ps Financial Assistance** from the beneficiary portal.
 3. Apply, accept the privacy notice, confirm the profile, and complete the document and selfie captures by camera, file picker, or sample capture.
 4. Submit and leave the beneficiary tab on the application status screen.
 5. In the reviewer tab, open Maria's queue record and approve the ₱5,000 disbursement.
