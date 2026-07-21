@@ -5,10 +5,10 @@ import { useDemoStore } from '../../store/useDemoStore'
 import { formatCurrency, formatDateTime } from '../../utils/formatters'
 
 const timelineItems = [
-  { field: 'submittedAt', title: 'Application submitted', detail: 'Sent to the social welfare review queue.' },
-  { field: 'reviewedAt', title: 'Review started', detail: 'Opened by an authorized reviewer.' },
-  { field: 'approvedAt', title: 'Application approved', detail: 'Decision recorded before disbursement.' },
-  { field: 'disbursedAt', title: 'Wallet disbursement', detail: 'Wallet credit recorded in the eGov Wallet.' },
+  { field: 'submittedAt', title: 'eGovChain submission recorded', detail: 'Sent to the social welfare review queue.' },
+  { field: 'reviewedAt', title: 'COMPASS review started', detail: 'Opened by an authorized reviewer.' },
+  { field: 'approvedAt', title: 'eVerify checks approved', detail: 'Decision recorded before disbursement.' },
+  { field: 'disbursedAt', title: 'eGov Wallet disbursement', detail: 'Wallet credit recorded with an eGovChain audit reference.' },
 ]
 
 export default function ApplicationStatus() {
