@@ -8,4 +8,9 @@ export default defineConfig({
     host: '0.0.0.0',
     allowedHosts: ['ayudirect.k1taru.space'],
   },
+
+  preview: {
+    host: '0.0.0.0',
+    allowedHosts: ['ayudirect.k1taru.space'],
+  },
 })
