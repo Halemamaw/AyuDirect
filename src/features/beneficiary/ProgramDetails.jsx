@@ -21,7 +21,7 @@ export default function ProgramDetails() {
   return (
     <section className="page-pad">
       <Link to="/beneficiary/home" className="mb-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-civic-600"><ArrowLeft size={18} /> Back home</Link>
-      <div className="flex items-center justify-between gap-3"><p className="eyebrow">Demo City assistance</p><span className="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-800">Open</span></div>
+      <div className="flex items-center justify-between gap-3"><p className="eyebrow">Bayani City assistance</p><span className="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-800">Open</span></div>
       <h1 className="mt-2 text-3xl font-extrabold leading-tight">{program.title}</h1>
       <p className="mt-3 leading-relaxed text-slate-600">{program.summary}</p>
 
@@ -34,14 +34,14 @@ export default function ProgramDetails() {
       <div className="mt-6 space-y-5">
         <div><h2 className="font-bold">Who may apply</h2><ul className="mt-3 space-y-2">{program.eligibility.map((item) => <li key={item} className="flex gap-2 text-sm leading-relaxed text-slate-600"><CheckCircle2 className="mt-0.5 shrink-0 text-emerald-600" size={17} />{item}</li>)}</ul></div>
         <div><h2 className="font-bold">What you’ll need</h2><ul className="mt-3 space-y-2">{program.requirements.map((item) => <li key={item} className="flex gap-2 text-sm leading-relaxed text-slate-600"><CheckCircle2 className="mt-0.5 shrink-0 text-civic-600" size={17} />{item}</li>)}</ul></div>
-        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4"><p className="flex items-center gap-2 font-bold text-amber-900"><ShieldAlert size={19} /> One claim per event</p><p className="mt-2 text-sm leading-relaxed text-amber-900">AyuDirect checks your demo beneficiary reference plus this calamity event. Other eligible programs remain unaffected.</p></div>
+        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4"><p className="flex items-center gap-2 font-bold text-amber-900"><ShieldAlert size={19} /> One claim per event</p><p className="mt-2 text-sm leading-relaxed text-amber-900">AyuDirect checks your beneficiary reference plus this calamity event. Other eligible programs remain unaffected.</p></div>
       </div>
 
       {application && <div className="mt-5 flex items-center justify-between rounded-xl bg-slate-100 p-3"><span className="text-sm font-semibold">Existing application</span><StatusBadge status={application.status} /></div>}
       {completed ? (
         <div className="mt-4 space-y-3"><button type="button" onClick={apply} className="btn-primary">Attempt another claim</button><Link to={`/beneficiary/applications/${application.id}`} className="btn-secondary">View existing application</Link></div>
       ) : <button type="button" onClick={apply} className="btn-primary mt-6">{application ? 'Resume application' : 'Apply now'}</button>}
-      <p className="mt-3 text-center text-xs text-slate-500">All identity, eligibility, and integration results are simulated for this presentation.</p>
+      <p className="mt-3 text-center text-xs text-slate-500">Prototype notice: identity, eligibility, and integration results are simulated.</p>
     </section>
   )
 }

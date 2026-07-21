@@ -17,7 +17,7 @@ export default function AdminDashboard() {
   const reviewable = applications.filter((item) => ['submitted', 'under_review'].includes(item.status))
   return (
     <section className="page-pad">
-      <p className="eyebrow">Authorized reviewer · demo</p>
+      <p className="eyebrow">Authorized reviewer</p>
       <h1 className="mt-1 text-2xl font-extrabold">Review queue</h1>
       <div className="mt-3 flex items-center gap-3 rounded-2xl bg-civic-700 p-4 text-white">
         <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white/15"><ShieldCheck size={23} /></span>
@@ -33,13 +33,13 @@ export default function AdminDashboard() {
 
       <div className="mt-7 flex items-center justify-between"><h2 className="font-extrabold">Pending applications</h2><span className="text-xs font-semibold text-slate-500">Local shared state</span></div>
       {reviewable.length === 0 ? (
-        <div className="card mt-4 py-8 text-center"><Inbox className="mx-auto text-slate-300" size={38} /><p className="mt-3 font-bold">No applications waiting</p><p className="mx-auto mt-1 max-w-xs text-sm leading-relaxed text-slate-500">Submit a beneficiary application, then return to this demo role. It will appear here without a refresh.</p></div>
+        <div className="card mt-4 py-8 text-center"><Inbox className="mx-auto text-slate-300" size={38} /><p className="mt-3 font-bold">No applications waiting</p><p className="mx-auto mt-1 max-w-xs text-sm leading-relaxed text-slate-500">New beneficiary submissions appear here automatically.</p></div>
       ) : <div className="mt-4 space-y-3">{reviewable.map((application) => {
         const program = programs.find((item) => item.id === application.programId)
         return <Link key={application.id} to={`/admin/applications/${application.id}`} className="card block transition hover:border-blue-300"><div className="flex items-start justify-between gap-3"><div><p className="font-bold">Maria Santos</p><p className="mt-0.5 text-sm text-slate-600">{program?.title}</p></div><StatusBadge status={application.status} /></div><div className="mt-4 flex items-end justify-between gap-3"><div><p className="font-extrabold text-civic-700">{formatCurrency(program?.amount || 0)}</p><p className="text-xs text-slate-500">Submitted {formatDateTime(application.submittedAt)}</p></div><span className="flex items-center gap-1 text-sm font-bold text-civic-600">Review <ArrowRight size={16} /></span></div></Link>
       })}</div>}
 
-      {applications.some((item) => item.status === 'disbursed') && <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900"><strong>Demo decision complete.</strong> Approval, simulated wallet credit, notification, and audit events were created once.</div>}
+      {applications.some((item) => item.status === 'disbursed') && <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900"><strong>Decision complete.</strong> Approval, wallet credit, notification, and audit events were recorded once.</div>}
     </section>
   )
 }

@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
-import { DEMO_SCHEMA_VERSION, makeSeedState, STORAGE_KEY } from '../data/seedData'
+import { SCHEMA_VERSION, makeSeedState, STORAGE_KEY } from '../data/seedData'
 import { duplicateKey, duplicateBlockingStatuses, findExistingClaim } from '../utils/duplicateClaim'
 import { makeDemoReference } from '../utils/demoReference'
 
@@ -51,7 +51,7 @@ export const createDemoState = (set, get) => ({
     }
     const createdAt = now()
     const application = {
-      id: 'application-demo-001',
+      id: 'application-AYU-001',
       beneficiaryId: state.beneficiary.id,
       programId: selectedProgram.id,
       assistanceEventId: selectedProgram.assistanceEventId,
@@ -60,8 +60,8 @@ export const createDemoState = (set, get) => ({
       personalDetailsConfirmed: false,
       documentCaptureComplete: false,
       selfieCaptureComplete: false,
-      identityVerification: { status: 'not_started', provider: 'eVerify demo adapter', isSimulated: true },
-      livenessVerification: { status: 'not_started', provider: 'AyuDirect demo adapter', isSimulated: true },
+      identityVerification: { status: 'not_started', provider: 'eVerify integration adapter', isSimulated: true },
+      livenessVerification: { status: 'not_started', provider: 'AyuDirect liveness adapter', isSimulated: true },
       duplicateCheck: {
         status: 'clear',
         key: duplicateKey(state.beneficiary.id, selectedProgram.assistanceEventId),
@@ -118,7 +118,7 @@ export const createDemoState = (set, get) => ({
       beneficiaryId: application.beneficiaryId,
       type: 'submission',
       title: 'Application submitted',
-      message: 'Your calamity cash assistance application was submitted for demo review.',
+      message: 'Your calamity cash assistance application was submitted for review.',
       read: false,
       createdAt: submittedAt,
       applicationId,
@@ -140,7 +140,7 @@ export const createDemoState = (set, get) => ({
       beneficiaryId: application.beneficiaryId,
       type: 'review',
       title: 'Application under review',
-      message: 'A demo social welfare officer opened your application.',
+      message: 'A social welfare officer opened your application.',
       read: false,
       createdAt: reviewedAt,
       applicationId,
@@ -176,7 +176,7 @@ export const createDemoState = (set, get) => ({
     const disbursedAt = now()
     const reference = makeDemoReference(applicationId, 'wallet_disbursed')
     const transaction = {
-      id: 'wallet-transaction-demo-001',
+      id: 'wallet-transaction-AYU-001',
       walletId: state.wallet.id,
       applicationId,
       type: 'government_aid_credit',
@@ -193,7 +193,7 @@ export const createDemoState = (set, get) => ({
       beneficiaryId: application.beneficiaryId,
       type: 'disbursement',
       title: 'Your cash assistance has been disbursed',
-      message: '₱5,000.00 was added to your Demo eGov Wallet.',
+      message: '₱5,000.00 was added to your eGov Wallet.',
       read: false,
       createdAt: disbursedAt,
       applicationId,
@@ -202,7 +202,7 @@ export const createDemoState = (set, get) => ({
       applications: current.applications.map((item) => item.id === applicationId ? { ...item, status: 'disbursed', disbursedAt } : item),
       wallet: { ...current.wallet, transactions: appendUnique(current.wallet.transactions, transaction) },
       notifications: appendUnique(current.notifications, notification),
-      auditEvents: appendUnique(current.auditEvents, audit(applicationId, 'wallet_disbursed', 'system', 'AyuDirect demo wallet adapter', disbursedAt)),
+      auditEvents: appendUnique(current.auditEvents, audit(applicationId, 'wallet_disbursed', 'system', 'AyuDirect wallet adapter', disbursedAt)),
     }))
     return true
   },
@@ -213,7 +213,7 @@ export const createDemoState = (set, get) => ({
     const createdAt = now()
     set((current) => ({
       applications: current.applications.map((item) => item.id === applicationId ? { ...item, status: 'needs_action', reviewerId: state.reviewer.id, reviewerNote: note } : item),
-      notifications: appendUnique(current.notifications, { id: eventId('notification-correction', applicationId), beneficiaryId: application.beneficiaryId, type: 'correction', title: 'Correction requested', message: note || 'Please review your demo application.', read: false, createdAt, applicationId }),
+      notifications: appendUnique(current.notifications, { id: eventId('notification-correction', applicationId), beneficiaryId: application.beneficiaryId, type: 'correction', title: 'Correction requested', message: note || 'Please review your application.', read: false, createdAt, applicationId }),
       auditEvents: appendUnique(current.auditEvents, audit(applicationId, 'correction_requested', 'reviewer', state.reviewer.name, createdAt)),
     }))
     return true
@@ -236,7 +236,7 @@ export const createDemoState = (set, get) => ({
         beneficiaryId: application.beneficiaryId,
         type: 'submission',
         title: 'Correction submitted',
-        message: 'Your corrected demo application returned to the review queue.',
+        message: 'Your corrected application returned to the review queue.',
         read: false,
         createdAt: submittedAt,
         applicationId,
@@ -251,7 +251,7 @@ export const createDemoState = (set, get) => ({
     const createdAt = now()
     set((current) => ({
       applications: current.applications.map((item) => item.id === applicationId ? { ...item, status: 'rejected', reviewerId: state.reviewer.id, reviewerNote: note } : item),
-      notifications: appendUnique(current.notifications, { id: eventId('notification-rejected', applicationId), beneficiaryId: application.beneficiaryId, type: 'rejection', title: 'Application not approved', message: note || 'The demo application was not approved.', read: false, createdAt, applicationId }),
+      notifications: appendUnique(current.notifications, { id: eventId('notification-rejected', applicationId), beneficiaryId: application.beneficiaryId, type: 'rejection', title: 'Application not approved', message: note || 'The application was not approved.', read: false, createdAt, applicationId }),
       auditEvents: appendUnique(current.auditEvents, audit(applicationId, 'application_rejected', 'reviewer', state.reviewer.name, createdAt)),
     }))
     return true
@@ -303,7 +303,7 @@ export function toPersistedState(state) {
 
 export const useDemoStore = create(persist(createDemoState, {
   name: STORAGE_KEY,
-  version: DEMO_SCHEMA_VERSION,
+  version: SCHEMA_VERSION,
   storage: safeStorage,
   migrate: () => makeSeedState(),
   partialize: toPersistedState,

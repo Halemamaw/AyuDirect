@@ -1,6 +1,8 @@
+import { useEffect } from 'react'
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
-import { ShieldCheck } from 'lucide-react'
+import { Building2, ShieldCheck, UserRound } from 'lucide-react'
 import MobileShell from '../components/layout/MobileShell'
+import { STORAGE_KEY } from '../data/seedData'
 import { useDemoStore } from '../store/useDemoStore'
 import BeneficiaryHome from '../features/beneficiary/BeneficiaryHome'
 import ProgramDetails from '../features/beneficiary/ProgramDetails'
@@ -13,48 +15,62 @@ import WalletTransaction from '../features/beneficiary/WalletTransaction'
 import Notifications from '../features/beneficiary/Notifications'
 import AuditLog from '../features/admin/AuditLog'
 
-function Welcome() {
-  const enterDemo = useDemoStore((state) => state.enterDemo)
+function PortalLanding() {
   return (
     <main className="mx-auto flex min-h-[100dvh] w-full max-w-[430px] flex-col justify-between overflow-hidden bg-white px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(4rem,env(safe-area-inset-top))] shadow-shell sm:my-4 sm:min-h-[calc(100dvh-2rem)] sm:rounded-[2rem]">
       <div>
         <div className="mb-8 grid size-16 place-items-center rounded-2xl bg-civic-600 text-white shadow-lg"><ShieldCheck size={34} /></div>
-        <p className="eyebrow">A civic technology concept</p>
+        <p className="eyebrow">Direct public assistance</p>
         <h1 className="mt-2 text-4xl font-extrabold tracking-tight text-civic-700">AyuDirect</h1>
         <p className="mt-3 text-xl font-semibold leading-snug text-slate-800">Fraud-resistant government aid, delivered with a clear trail.</p>
-        <p className="mt-5 leading-relaxed text-slate-600">Explore a single-browser demonstration of applying, reviewing, and disbursing calamity cash assistance.</p>
+        <p className="mt-5 leading-relaxed text-slate-600">Apply for calamity cash assistance, follow its review, and receive approved support through one secure service.</p>
       </div>
       <div className="space-y-4">
-        <Link to="/beneficiary/home" onClick={enterDemo} className="btn-primary">Continue as demo beneficiary</Link>
-        <p className="text-center text-xs leading-relaxed text-slate-500">Presentation demo — no real government data, identity check, payment, or endorsement.</p>
+        <Link to="/beneficiary/home" className="btn-primary"><UserRound size={19} /> Open beneficiary portal</Link>
+        <Link to="/admin/dashboard" target="_blank" rel="noreferrer" className="btn-secondary"><Building2 size={19} /> Open reviewer portal</Link>
+        <p className="text-center text-xs leading-relaxed text-slate-500">Prototype environment. Identity checks, fund transfers, notifications, and audit anchoring are simulated.</p>
       </div>
     </main>
   )
 }
 
-function Placeholder({ title }) {
-  return <section className="page-pad"><p className="eyebrow">AyuDirect demo</p><h1 className="mt-1 text-2xl font-bold">{title}</h1><div className="card mt-5 text-sm text-slate-600">This presentation screen is ready for the next implementation phase.</div></section>
-}
-
 function RootRedirect() {
-  const hasEnteredDemo = useDemoStore((state) => state.hasEnteredDemo)
-  const activeRole = useDemoStore((state) => state.activeRole)
-  const lastPathByRole = useDemoStore((state) => state.lastPathByRole)
-  return <Navigate to={hasEnteredDemo ? lastPathByRole[activeRole] : '/demo/welcome'} replace />
+  return <Navigate to="/welcome" replace />
 }
 
 function UnknownRedirect() {
   const location = useLocation()
-  const activeRole = useDemoStore((state) => state.activeRole)
-  const lastPathByRole = useDemoStore((state) => state.lastPathByRole)
   if (location.pathname === '/') return <RootRedirect />
-  return <Navigate to={lastPathByRole[activeRole] || (activeRole === 'admin' ? '/admin/dashboard' : '/beneficiary/home')} replace />
+  if (location.pathname.startsWith('/admin')) return <Navigate to="/admin/dashboard" replace />
+  if (location.pathname.startsWith('/beneficiary')) return <Navigate to="/beneficiary/home" replace />
+  return <Navigate to="/welcome" replace />
+}
+
+function CrossTabSync() {
+  useEffect(() => {
+    const rehydrate = () => useDemoStore.persist.rehydrate()
+    const handleStorage = (event) => {
+      if (event.key === STORAGE_KEY) rehydrate()
+    }
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') rehydrate()
+    }
+    window.addEventListener('storage', handleStorage)
+    window.addEventListener('focus', rehydrate)
+    document.addEventListener('visibilitychange', handleVisibility)
+    return () => {
+      window.removeEventListener('storage', handleStorage)
+      window.removeEventListener('focus', rehydrate)
+      document.removeEventListener('visibilitychange', handleVisibility)
+    }
+  }, [])
+  return null
 }
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/demo/welcome" element={<Welcome />} />
+    <><CrossTabSync /><Routes>
+      <Route path="/welcome" element={<PortalLanding />} />
       <Route element={<MobileShell />}>
         <Route path="/beneficiary/home" element={<BeneficiaryHome />} />
         <Route path="/beneficiary/programs/:programId" element={<ProgramDetails />} />
@@ -68,6 +84,6 @@ export default function App() {
         <Route path="/admin/audit" element={<AuditLog />} />
       </Route>
       <Route path="*" element={<UnknownRedirect />} />
-    </Routes>
+    </Routes></>
   )
 }

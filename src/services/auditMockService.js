@@ -2,7 +2,7 @@ import { makeDemoReference } from '../utils/demoReference'
 
 const delay = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds))
 
-export async function prepareAuditReceiptDemo({ applicationId, action }) {
+export async function prepareAuditReceipt({ applicationId, action }) {
   await delay(450)
   return {
     reference: makeDemoReference(applicationId, action),

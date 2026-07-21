@@ -5,5 +5,5 @@ export function makeDemoReference(applicationId, action) {
     hash ^= input.charCodeAt(index)
     hash = Math.imul(hash, 16777619)
   }
-  return `EGC-DEMO-${Math.abs(hash >>> 0).toString(16).toUpperCase().padStart(8, '0')}`
+  return `EGC-AYU-${Math.abs(hash >>> 0).toString(16).toUpperCase().padStart(8, '0')}`
 }

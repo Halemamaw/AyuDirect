@@ -15,8 +15,8 @@ function submitReadyApplication() {
   store.getState().completeSelfieCapture(applicationId)
   store.getState().setVerificationResults(
     applicationId,
-    { verified: true, provider: 'eVerify demo adapter' },
-    { verified: true, provider: 'AyuDirect demo adapter' },
+    { verified: true, provider: 'eVerify integration adapter' },
+    { verified: true, provider: 'AyuDirect liveness adapter' },
   )
   expect(store.getState().submitApplication(applicationId)).toBe(true)
   return applicationId
@@ -72,7 +72,7 @@ describe('approval and wallet invariants', () => {
   it('returns a correction to submitted without creating a wallet credit', () => {
     const applicationId = submitReadyApplication()
     store.getState().startReview(applicationId)
-    expect(store.getState().requestCorrection(applicationId, 'Confirm the fictional address')).toBe(true)
+    expect(store.getState().requestCorrection(applicationId, 'Confirm the current address')).toBe(true)
     expect(store.getState().resubmitCorrection(applicationId)).toBe(true)
     expect(store.getState().applications[0].status).toBe('submitted')
     expect(store.getState().wallet.transactions).toHaveLength(0)
@@ -81,11 +81,11 @@ describe('approval and wallet invariants', () => {
 
 describe('demo persistence state', () => {
   it('keeps role-specific route memory', () => {
-    store.getState().rememberRoute('beneficiary', '/beneficiary/applications/application-demo-001')
+    store.getState().rememberRoute('beneficiary', '/beneficiary/applications/application-AYU-001')
     store.getState().rememberRoute('admin', '/admin/audit')
     store.getState().setActiveRole('admin')
     expect(store.getState().lastPathByRole).toEqual({
-      beneficiary: '/beneficiary/applications/application-demo-001',
+      beneficiary: '/beneficiary/applications/application-AYU-001',
       admin: '/admin/audit',
     })
   })
