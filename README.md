@@ -58,4 +58,4 @@ The state tests cover duplicate claims, approval and rejection outcomes, single 
 
 ## License
 
-[MIT](LICENSE)
+The repository is licensed under [MIT](LICENSE).
