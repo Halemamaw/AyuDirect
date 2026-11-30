@@ -4,7 +4,7 @@
 
 AyuDirect is an interactive demo for people applying for public assistance and the staff reviewing their requests. It walks through one 4Ps assistance application, shows each change in status, and lets a reviewer record a decision. Visitors can follow the same case from application to a simulated wallet credit and audit receipt.
 
-[Run the demo locally](#run-locally)
+Try the web demo: [ayudirect.k1taru.space](https://ayudirect.k1taru.space)
 
 ## What you can explore
 
